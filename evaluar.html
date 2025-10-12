@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación de la exposición</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #9b59b6, #8e44ad);
+      text-align: center;
+      padding: 50px 20px;
+      color: white;
+    }
+    h1 {
+      font-size: 2em;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .star-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .star-container:hover {
+      transform: scale(1.2);
+    }
+    .star {
+      font-size: 50px;
+      color: gray;
+      transition: color 0.2s;
+    }
+    .star.selected {
+      color: gold;
+    }
+    .annotation {
+      font-size: 14px;
+      margin-top: 5px;
+      max-width: 120px;
+      color: #fff;
+    }
+    #resultado {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #ff4c3b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Evalúa la exposición de tu compañero</h1>
+
+  <div class="stars" id="stars">
+    <div class="star-container" data-value="1">
+      <span class="star">★</span>
+      <div class="annotation">Mi compañero no ha explicado el ejercicio</div>
+    </div>
+    <div class="star-container" data-value="2">
+      <span class="star">★</span>
+      <div class="annotation">Mi compañero ha explicado el ejercicio pero no de manera clara</div>
+    </div>
+    <div class="star-container" data-value="3">
+      <span class="star">★</span>
+      <div class="annotation">Mi compañero ha explicado el ejercicio pero ha habido partes que creo que no han sido claras</div>
+    </div>
+    <div class="star-container" data-value="4">
+      <span class="star">★</span>
+      <div class="annotation">Mi compañero ha explicado de forma clara y concisa el ejercicio pero no ha indicado todos los pasos pertinentes</div>
+    </div>
+    <div class="star-container" data-value="5">
+      <span class="star">★</span>
+      <div class="annotation">Mi compañero ha explicado de forma clara y concisa el ejercicio y todos los pasos que ha realizado para llegar al resultado</div>
+    </div>
+  </div>
+
+  <button id="enviar">Enviar evaluación</button>
+  <div id="resultado"></div>
+
+  <script>
+    const stars = document.querySelectorAll('.star-container');
+    let rating = 0;
+
+    stars.forEach(container => {
+      container.addEventListener('click', () => {
+        rating = parseInt(container.getAttribute('data-value'));
+        stars.forEach(s => {
+          const star = s.querySelector('.star');
+          star.classList.toggle('selected', parseInt(s.getAttribute('data-value')) <= rating);
+        });
+      });
+    });
+
+    document.getElementById('enviar').addEventListener('click', () => {
+      if (rating === 0) {
+        document.getElementById('resultado').textContent = "Por favor, selecciona una puntuación.";
+      } else {
+        const annotations = [
+          "Mi compañero no ha explicado el ejercicio",
+          "Mi compañero ha explicado el ejercicio pero no de manera clara",
+          "Mi compañero ha explicado el ejercicio pero ha habido partes que creo que no han sido claras",
+          "Mi compañero ha explicado de forma clara y concisa el ejercicio pero no ha indicado todos los pasos pertinentes",
+          "Mi compañero ha explicado de forma clara y concisa el ejercicio y todos los pasos que ha realizado para llegar al resultado"
+        ];
+        document.getElementById('resultado').textContent = `Has evaluado la exposición con ${rating} estrella${rating > 1 ? 's' : ''}: "${annotations[rating - 1]}".`;
+      }
+    });
+  </script>
+</body>
+</html>
